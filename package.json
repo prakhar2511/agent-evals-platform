@@ -1,0 +1,12 @@
+{
+  "name": "agent-evals-platform",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "smoke": "bash scripts/smoke.sh",
+    "up": "docker compose up --build -d",
+    "down": "docker compose down"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

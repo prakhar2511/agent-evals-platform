@@ -1,0 +1,4 @@
+[
+  { "name": "claude-sonnet-4", "model": "anthropic/claude-sonnet-4", "provider": "openrouter", "toolsets": ["web","terminal","files"], "skills": [], "memoryEnabled": false, "terminalBackend": "local" },
+  { "name": "gpt-4.1", "model": "openai/gpt-4.1", "provider": "openrouter", "toolsets": ["web","terminal","files"], "skills": [], "memoryEnabled": false, "terminalBackend": "local" }
+]

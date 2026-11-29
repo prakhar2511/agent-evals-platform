@@ -1,0 +1,9 @@
+{
+  "name": "JSON status ok",
+  "instruction": "Write a JSON object to result.json in the current directory with exactly two keys: status set to the string ok, and value set to the integer 42.",
+  "category": "file",
+  "difficulty": "easy",
+  "scoringType": "DETERMINISTIC",
+  "scoringConfig": { "type": "command", "command": "python3 verify.py", "cwd": "workdir" },
+  "timeoutSeconds": 60
+}

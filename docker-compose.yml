@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: evals
+      POSTGRES_PASSWORD: evals
+      POSTGRES_DB: evals
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evals -d evals"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://evals:evals@postgres:5432/evals}
+      HERMES_BIN: ${HERMES_BIN:-hermes}
+      HERMES_GATEWAY_MODE: ${HERMES_GATEWAY_MODE:-managed}
+      HERMES_HOME: /opt/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - hermes-home:/opt/data
+      - runtime:/tmp/evals-runtime
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/tasks').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: ["127.0.0.1:5173:80"]
+
+volumes:
+  pgdata:
+  hermes-home:
+  runtime:

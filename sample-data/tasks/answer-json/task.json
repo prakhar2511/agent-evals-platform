@@ -1,0 +1,9 @@
+{
+  "name": "Answer as JSON",
+  "instruction": "Write a JSON object to answer.json in the current directory with exactly two keys: n set to the integer 5, and n_squared set to the integer 25.",
+  "category": "file",
+  "difficulty": "easy",
+  "scoringType": "DETERMINISTIC",
+  "scoringConfig": { "type": "command", "command": "python3 verify.py", "cwd": "workdir" },
+  "timeoutSeconds": 60
+}

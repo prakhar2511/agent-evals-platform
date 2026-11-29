@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+/tmp/
+*.log
+coverage/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.pytest_cache/
+project.zip
+full-project-dump.txt
+project-structure.txt
+Agent Evals Platform — Take-Home Assignment.pdf

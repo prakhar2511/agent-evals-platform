@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ScoringType {
+  DETERMINISTIC
+  JUDGE
+}
+
+enum ExperimentStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum RunStatus {
+  PASSED
+  FAILED
+  ABSTAINED
+  ERROR
+}
+
+enum Verdict {
+  A_BETTER
+  B_BETTER
+  EQUIVALENT
+  INCONCLUSIVE
+  DATA_INSUFFICIENT
+}
+
+model Task {
+  id             String      @id @default(uuid())
+  name           String
+  instruction    String
+  category       String
+  difficulty     String
+  scoringType    ScoringType
+  scoringConfig  Json
+  timeoutSeconds Int         @default(120)
+  taskDir        String?
+  createdAt      DateTime    @default(now())
+  runs           Run[]
+}
+
+model AgentConfig {
+  id              String   @id @default(uuid())
+  name            String
+  version         Int      @default(1)
+  model           String
+  provider        String
+  toolsets        String[]
+  skills          String[]
+  memoryEnabled   Boolean
+  terminalBackend String   @default("local")
+  extra           Json     @default("{}")
+  createdAt       DateTime @default(now())
+  runs            Run[]
+
+  @@unique([name, version])
+}
+
+model Experiment {
+  id                 String           @id @default(uuid())
+  name               String
+  taskIds            String[]
+  configIds          String[]
+  repetitionsPerTask Int              @default(5)
+  status             ExperimentStatus @default(PENDING)
+  comparisonsFamily  Json             @default("[]")
+  totalCostUsd       Float?
+  createdAt          DateTime         @default(now())
+  completedAt        DateTime?
+  runs               Run[]
+  comparisons        Comparison[]
+
+  @@index([status])
+}
+
+model Run {
+  id               String    @id @default(uuid())
+  experimentId     String
+  taskId           String
+  configId         String
+  repetitionIndex  Int
+  status           RunStatus
+  score            Float?
+  latencyMs        Int?
+  usage            Json?
+  hermesSessionId  String?
+  tracePayload     Json?
+  traceDegraded    Boolean   @default(false)
+  scorerOutput     Json?
+  errorMessage     String?
+  startedAt        DateTime  @default(now())
+  finishedAt       DateTime?
+
+  experiment Experiment  @relation(fields: [experimentId], references: [id])
+  task       Task        @relation(fields: [taskId], references: [id])
+  config     AgentConfig @relation(fields: [configId], references: [id])
+
+  @@unique([experimentId, taskId, configId, repetitionIndex])
+  @@index([experimentId, configId])
+  @@index([experimentId, taskId])
+}
+
+model Comparison {
+  id           String   @id @default(uuid())
+  experimentId String
+  configAId    String
+  configBId    String
+  metricName   String
+  valueA       Float
+  valueB       Float
+  difference   Float
+  ciLower      Float
+  ciUpper      Float
+  pValueMid    Float
+  pValueExact  Float
+  pPermutation Float
+  correctedP   Float?
+  verdict      Verdict
+  detail       Json
+  experiment   Experiment @relation(fields: [experimentId], references: [id])
+
+  @@index([experimentId])
+}

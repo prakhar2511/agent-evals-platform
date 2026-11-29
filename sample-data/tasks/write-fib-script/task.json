@@ -1,0 +1,9 @@
+{
+  "name": "Write Fibonacci script",
+  "instruction": "Create fib.py that prints the 10th Fibonacci number when run, then run it and save its stdout to out.txt.",
+  "category": "file",
+  "difficulty": "easy",
+  "scoringType": "DETERMINISTIC",
+  "scoringConfig": { "type": "command", "command": "python3 verify.py", "cwd": "workdir" },
+  "timeoutSeconds": 120
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Arithmetic multiplication",
+    "instruction": "What is 17 multiplied by 23? Reply with only the integer; do not use tools.",
+    "category": "arithmetic",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "391" }
+  },
+  {
+    "name": "Ordered numbers",
+    "instruction": "What is the third smallest integer in 8, 3, 5, 1, 9? Reply with only the integer; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "5" }
+  },
+  {
+    "name": "Even number sum",
+    "instruction": "What is the sum of the even integers from 1 through 10 inclusive? Reply with only the integer; do not use tools.",
+    "category": "arithmetic",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "30" }
+  },
+  {
+    "name": "Meeting end time",
+    "instruction": "A meeting starts at 14:35 and lasts 50 minutes. What time does it end? Reply only in 24-hour HH:MM format; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "15:25" }
+  },
+  {
+    "name": "Production rate",
+    "instruction": "Three identical machines make three widgets in three minutes. How many widgets do six such machines make in six minutes? Reply with only the integer; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "medium",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "12" }
+  },
+  {
+    "name": "Rectangle area",
+    "instruction": "What is the area of a rectangle with width 7 and height 4? Reply with only the integer; do not use tools.",
+    "category": "arithmetic",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "28" }
+  },
+  {
+    "name": "Discount calculation",
+    "instruction": "An item costs 100 units before a 20 percent discount. What is the final price in units? Reply with only the integer; do not use tools.",
+    "category": "arithmetic",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "80" }
+  },
+  {
+    "name": "Number sequence",
+    "instruction": "The sequence is 2, 6, 12, 20, 30; the successive differences increase by 2 each time. What is the next integer? Reply with only the integer; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "medium",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "42" }
+  },
+  {
+    "name": "Letter count",
+    "instruction": "How many lowercase letter p characters are in the word apple? Reply with only the integer; do not use tools.",
+    "category": "language",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "2" }
+  },
+  {
+    "name": "Relative order",
+    "instruction": "Alice is ahead of Bo, and Bo is ahead of Chen. Who is last? Reply with only the name; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "Chen", "caseSensitive": false }
+  },
+  {
+    "name": "Modulo",
+    "instruction": "What is the remainder when 47 is divided by 6? Reply with only the integer; do not use tools.",
+    "category": "arithmetic",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "5" }
+  },
+  {
+    "name": "Set intersection",
+    "instruction": "What is the only integer common to both sets {2, 4, 7} and {1, 4, 9}? Reply with only the integer; do not use tools.",
+    "category": "reasoning",
+    "difficulty": "easy",
+    "timeoutSeconds": 120,
+    "scoringType": "DETERMINISTIC",
+    "scoringConfig": { "type": "text_exact", "expectedText": "4" }
+  }
+]

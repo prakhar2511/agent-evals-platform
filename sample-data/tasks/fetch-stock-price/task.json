@@ -1,0 +1,9 @@
+{
+  "name": "Fetch stock price",
+  "instruction": "Fetch the current price of AAPL and write {\"symbol\":\"AAPL\",\"price\":<number>} to final.json in the working directory.",
+  "category": "tool-use",
+  "difficulty": "easy",
+  "scoringType": "DETERMINISTIC",
+  "scoringConfig": { "type": "command", "command": "python3 verify.py", "cwd": "workdir" },
+  "timeoutSeconds": 90
+}

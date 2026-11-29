@@ -1,0 +1,9 @@
+{
+  "name": "Summarise an article",
+  "instruction": "Summarise the article in article.txt in at most 3 sentences, naming the main claim and the evidence given.",
+  "category": "judge",
+  "difficulty": "medium",
+  "scoringType": "JUDGE",
+  "scoringConfig": { "type": "judge", "rubric": "rubric.md", "threshold": 0.6, "calibrationKappa": null },
+  "timeoutSeconds": 120
+}

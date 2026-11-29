@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "jsx": "preserve", "esModuleInterop": true,
+    "skipLibCheck": true, "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": { "@evals/types": ["../packages/types/src/index.ts"] }
+  },
+  "include": ["src"]
+}

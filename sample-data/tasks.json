@@ -1,0 +1,17 @@
+[
+  { "dir": "fetch-stock-price" },
+  { "dir": "write-fib-script" },
+  { "dir": "summarise-article" },
+  { "dir": "echo-hello" },
+  { "dir": "json-ok" },
+  { "dir": "csv-write" },
+  { "dir": "list-files" },
+  { "dir": "nums-reverse" },
+  { "dir": "shell-ok" },
+  { "dir": "py-calc" },
+  { "dir": "sum-three" },
+  { "dir": "answer-json" },
+  { "dir": "word-count" },
+  { "dir": "sort-nums" },
+  { "dir": "min-max-nums" }
+]
